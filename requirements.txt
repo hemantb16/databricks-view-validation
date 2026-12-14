@@ -1,0 +1,7 @@
+# Local run only (Databricks serverless already ships pandas, numpy and scikit-learn).
+pandas
+numpy
+duckdb
+scikit-learn
+matplotlib
+pytest
