@@ -54,10 +54,12 @@ def blocks():
     avail = RES / "ai_classify_availability.txt"
     ai += "\n\nDatabricks `ai_classify`: " + (avail.read_text().strip() if avail.exists()
                                              else "not probed yet (run `notebooks/06_classify_complaints`).")
-    cm = pd.read_csv(RES / f"{prefix}_confusion_keyword.csv", index_col=0)
-    ai += "\n\nConfusion matrix, keyword baseline (rows = label, columns = predicted):\n\n" + md(cm.reset_index().rename(columns={"index": ""}))
-    tf = RES / f"{prefix}_confusion_tfidf_lr.csv"
-    ai += "\n\nConfusion matrix, TF-IDF + logistic regression:\n\n" + md(pd.read_csv(tf, index_col=0).reset_index().rename(columns={"index": ""}))
+    names = {"keyword": "keyword baseline", "ai_classify": "Databricks ai_classify", "tfidf_lr": "TF-IDF + logistic regression"}
+    for key, title in names.items():
+        f = RES / f"{prefix}_confusion_{key}.csv"
+        if f.exists():  # ai_classify exists only after a Databricks run
+            cm = pd.read_csv(f, index_col=0).reset_index().rename(columns={"index": ""})
+            ai += f"\n\nConfusion matrix, {title} (rows = label, columns = predicted):\n\n" + md(cm)
     err = pd.read_csv(RES / f"{prefix}_errors.csv")
     ai += "\n\nExample errors (up to 5 per classifier):\n\n" + (md(err) if len(err) else "none")
     b["ai"] = ai

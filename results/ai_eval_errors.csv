@@ -4,3 +4,8 @@ keyword,"Dear support, Length differs from the specification sheet.",dimensional
 keyword,Customer reports: Lift arm drifts down when idle.,pressure_loss,unclassified
 keyword,"Dear support, Cylinder sinks under load over time. Dimensions were checked and fit. Unit was installed last month.",pressure_loss,dimensional
 keyword,Customer reports: The valve vibrates strongly at full speed. No oil leaks visible. Photos attached in the portal.,noise_vibration,leakage
+ai_classify,"Dear support, Cylinder sinks under load over time. Dimensions were checked and fit. Unit was installed last month.",pressure_loss,dimensional
+ai_classify,Customer reports: Cylinder sinks under load over time. Photos attached in the portal.,pressure_loss,dimensional
+ai_classify,Field service note: Lift arm drifts down when idle. Paint and surface look fine. We need a replacement quickly.,pressure_loss,dimensional
+ai_classify,"Dear support, Cylinder sinks under load over time. No unusual noise. Please advise.",pressure_loss,dimensional
+ai_classify,Urgent: Cylinder sinks under load over time. Second time this happened.,pressure_loss,dimensional
