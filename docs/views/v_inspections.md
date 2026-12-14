@@ -34,7 +34,7 @@ Same rows as silver (catches a join that silently drops rows), unique `inspectio
 Generated from `qkpi_quality.test_results` by `notebooks/05_export_results`; do not edit by hand.
 
 <!-- test-status:start -->
-Run `7281e6351fcc` at 2026-12-14 14:53:41 UTC on local DuckDB: 5 pass
+Run `68791e525452` at 2026-12-14 15:02:20 UTC on local DuckDB: 5 pass
 
 | Test | Category | Status | Failing rows |
 |---|---|---|---|

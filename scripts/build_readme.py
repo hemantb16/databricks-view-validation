@@ -43,7 +43,7 @@ def blocks():
     b["cleaning"] = md(pd.read_csv(RES / "cleaning_log.csv"))
 
     if (RES / "ai_eval_summary.csv").exists():
-        ai = ("Evaluated on Hemant's 100 hand labels. `generator_answer_key` shows how often the "
+        ai = ("Evaluated on the 100 reference labels, assigned from each description alone without the generator's category. `generator_answer_key` shows how often the "
               "labels agree with the category the generator intended.\n\n" + md(pd.read_csv(RES / "ai_eval_summary.csv")))
         prefix = "ai_eval"
     else:

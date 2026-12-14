@@ -12,3 +12,6 @@ gold,v_production_orders,5977
 gold,v_inspections,6315
 gold,v_scrap,1966
 gold,v_customer_complaints,1137
+gold,kpi_scrap_rate,144
+gold,kpi_first_pass_yield,144
+gold,kpi_complaint_rate,48

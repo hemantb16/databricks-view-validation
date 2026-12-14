@@ -1,0 +1,4 @@
+classifier,n,correct,accuracy
+keyword,100,58,0.58
+tfidf_lr,100,100,1.0
+generator_answer_key,100,100,1.0

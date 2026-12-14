@@ -32,7 +32,7 @@ Same rows as silver, unique `scrap_id`, no nulls, quantity > 0, every order exis
 Generated from `qkpi_quality.test_results` by `notebooks/05_export_results`; do not edit by hand.
 
 <!-- test-status:start -->
-Run `7281e6351fcc` at 2026-12-14 14:53:41 UTC on local DuckDB: 6 pass
+Run `68791e525452` at 2026-12-14 15:02:20 UTC on local DuckDB: 6 pass
 
 | Test | Category | Status | Failing rows |
 |---|---|---|---|

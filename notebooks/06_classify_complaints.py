@@ -2,7 +2,7 @@
 # MAGIC %md
 # MAGIC # 06 · Classify complaint descriptions
 # MAGIC
-# MAGIC Compares three classifiers on 100 complaints labelled by hand (`docs/eval/complaint_labels.csv`):
+# MAGIC Compares three classifiers on 100 complaints with reference labels (`docs/eval/complaint_labels.csv`):
 # MAGIC 1. **keyword**: hand-written word list (baseline)
 # MAGIC 2. **tfidf_lr**: scikit-learn TF-IDF + logistic regression, trained on the other complaints with the
 # MAGIC    generator's categories (runs on serverless CPU, no model service needed)

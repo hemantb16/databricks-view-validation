@@ -1,0 +1,6 @@
+classifier,description,label,predicted
+keyword,"Complaint from site: Dents on the housing, looks like transport damage. No oil leaks visible. Second time this happened.",surface_damage,leakage
+keyword,"Dear support, Length differs from the specification sheet.",dimensional,unclassified
+keyword,Customer reports: Lift arm drifts down when idle.,pressure_loss,unclassified
+keyword,"Dear support, Cylinder sinks under load over time. Dimensions were checked and fit. Unit was installed last month.",pressure_loss,dimensional
+keyword,Customer reports: The valve vibrates strongly at full speed. No oil leaks visible. Photos attached in the portal.,noise_vibration,leakage

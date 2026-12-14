@@ -49,10 +49,18 @@ def build_report(engine, out_dir, img_path):
     for ax, (view, dim) in zip(axes, panels):
         df = tables[(view, dim)]
         df["month"] = pd.to_datetime(df["month"])
+        ends = []
         for color, (name, g) in zip(SERIES, df.groupby(dim, sort=True)):
             ax.plot(g.month, g.rate, color=color, lw=2)
-            ax.annotate(name.replace("PLANT_", "").replace("_", " ").lower(), (g.month.iloc[-1], g.rate.iloc[-1]),
-                        xytext=(4, 0), textcoords="offset points", va="center", fontsize=8, color=INK)
+            ends.append([g.rate.iloc[-1], name.replace("PLANT_", "").replace("_", " ").lower(), g.month.iloc[-1]])
+        # Spread end labels so they never overlap: at least 6 % of the y-range apart.
+        lo, hi = df.rate.min(), df.rate.max()
+        gap = (hi - lo) * 0.06
+        ends.sort()
+        for i in range(1, len(ends)):
+            ends[i][0] = max(ends[i][0], ends[i - 1][0] + gap)
+        for y, label, x in ends:
+            ax.annotate(label, (x, y), xytext=(4, 0), textcoords="offset points", va="center", fontsize=8, color=INK)
         ax.set_title(f"{KPIS[view][0]} by {dim.replace('_', ' ')}", loc="left", fontsize=10, color=INK)
         ax.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0, decimals=1 if view != "kpi_complaint_rate" else 3))
         ax.xaxis.set_major_formatter(matplotlib.dates.DateFormatter("%b"))

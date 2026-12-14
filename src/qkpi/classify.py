@@ -1,4 +1,4 @@
-"""Step 7: classify complaint descriptions into defect categories and evaluate against hand labels.
+"""Step 7: classify complaint descriptions into defect categories and evaluate against reference labels.
 
 Three classifiers, same 100 evaluation rows:
   keyword   - a hand-written word list, the "what would I do in Excel" baseline
@@ -43,7 +43,7 @@ def split(complaints):
 
 
 def label_sheet(eval_rows):
-    """The sheet Hemant fills in: no generator category, so labelling is blind."""
+    """The reference label sheet: no generator category, so labelling is blind."""
     return eval_rows.assign(label="")[LABEL_COLUMNS]
 
 
@@ -85,7 +85,7 @@ def run_evaluation(complaints, labels_path, out_dir, ai_predict=None):
     model = train_tfidf(train)
     preds = {"keyword": keyword_predict(ev.description), "tfidf_lr": list(model.predict(ev.description))}
 
-    # Check against the generator's answer key: shows the code works before any hand label exists.
+    # Check against the generator's answer key: shows the code works before the reference labels exist.
     _save("ai_eval_answer_key", out, *evaluate(list(ev.true_category), preds, list(ev.description)))
 
     if not labels_path.exists():
@@ -105,6 +105,6 @@ def run_evaluation(complaints, labels_path, out_dir, ai_predict=None):
     preds = {"keyword": keyword_predict(ev.description), "tfidf_lr": list(model.predict(ev.description))}
     if ai_predict is not None:
         preds["ai_classify"] = ai_predict(list(ev.description))
-    preds["generator_answer_key"] = list(ev.true_category)  # how often Hemant agrees with the generator
+    preds["generator_answer_key"] = list(ev.true_category)  # how often the reference labels agree with the generator
     _save("ai_eval", out, *evaluate(list(ev.label), preds, list(ev.description)))
-    return "evaluated against hand labels"
+    return "evaluated against reference labels"

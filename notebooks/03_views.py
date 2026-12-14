@@ -2,7 +2,7 @@
 # MAGIC %md
 # MAGIC # 03 · Create gold views
 # MAGIC
-# MAGIC Runs `sql/gold/*.sql` (base views), then `sql/kpi/*.sql` (the three KPI views, written by Hemant).
+# MAGIC Runs `sql/gold/*.sql` (base views), then `sql/kpi/*.sql` (the three KPI views).
 # MAGIC A view stores only its SQL; it is evaluated on every query, so it always reflects current silver data.
 # MAGIC See `docs/views_vs_tables.md`.
 

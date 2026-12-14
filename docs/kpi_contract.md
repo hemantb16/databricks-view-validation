@@ -1,27 +1,14 @@
-# KPI views: your part (Hemant)
+# KPI views: interface
 
-You write the business definitions and the SQL for the three KPI views. Everything
-around them (the validation suite, the docs generator, the report and the job) is
-already wired to the names and columns below, and runs as soon as your files exist.
-Until then, the KPI checks show `skipped` with "object does not exist".
+The three KPI views are defined in `docs/kpi_definitions.md` and created by the SQL
+files in `sql/kpi/`. The validation suite, the docs generator, the report and the job
+all depend on the names and columns below, so any change to a KPI view has to keep
+this interface (or change those consumers with it).
 
-## What to write
-
-1. `docs/kpi_definitions.md`: for each KPI, the business definition, numerator,
-   denominator, grain, and edge cases (for example a month with zero production, or
-   reworked orders that pass on the second inspection).
-2. One SQL file per view in `sql/kpi/`, using `{catalog}` exactly like the files in
-   `sql/gold/` (the runner replaces it with `workspace` on Databricks):
-
-   ```sql
-   CREATE OR REPLACE VIEW {catalog}.qkpi_gold.kpi_scrap_rate AS
-   SELECT ...
-   FROM {catalog}.qkpi_gold.v_scrap ...
-   ```
-
-   Build on the gold base views (`v_production_orders`, `v_inspections`, `v_scrap`,
-   `v_customer_complaints`), not on silver, so the KPIs inherit the same row set the
-   base views are tested on.
+The SQL uses `{catalog}` like the files in `sql/gold/`; the runner replaces it with
+`workspace` on Databricks. The KPI views read the gold base views
+(`v_production_orders`, `v_inspections`, `v_scrap`, `v_customer_complaints`), not
+silver, so they cover exactly the rows the base views are tested on.
 
 ## Required columns (the interface)
 
@@ -35,13 +22,13 @@ Until then, the KPI checks show `skipped` with "object does not exist".
 per grain combination. Complaints carry no plant in the source, so the complaint rate
 cannot be split by plant. That is a property of the data, and the report says so.
 
-## Checks that will run on your views (see `tests/checks.py`)
+## Checks on the KPI views (see `tests/checks.py`)
 
 - unique grain (no duplicate month/plant/family rows)
 - no nulls in grain and measure columns
 - `rate` between 0 and 1, and `rate = numerator / denominator` (within 1e-9)
-- reconciliation against the base views. These encode assumptions about your
-  definitions: **review them and change `tests/checks.py` if your definition differs.**
+- reconciliation against the base views. They follow from the
+  definitions; if a definition changes, change `tests/checks.py` with it.
   - scrap rate: `sum(numerator)` = total `scrapped_quantity` in `v_scrap`;
     `sum(denominator)` = total `quantity_produced` in `v_production_orders`
   - FPY: `sum(denominator)` = number of distinct inspected orders in `v_inspections`

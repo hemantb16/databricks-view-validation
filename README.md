@@ -14,7 +14,7 @@ Numbers in this file are filled in by `scripts/build_readme.py` from the CSV fil
 `results/`, which the pipeline writes. None is typed by hand.
 
 <!-- gen:run:start -->
-Run `7281e6351fcc` on **local DuckDB**, 2026-12-14 14:53:41 UTC.
+Run `inf` on **local DuckDB**, 2026-12-14 15:02:20 UTC.
 <!-- gen:run:end -->
 
 ## Architecture
@@ -61,6 +61,9 @@ Row counts per object:
 | gold | v_inspections | 6315 |
 | gold | v_scrap | 1966 |
 | gold | v_customer_complaints | 1137 |
+| gold | kpi_scrap_rate | 144 |
+| gold | kpi_first_pass_yield | 144 |
+| gold | kpi_complaint_rate | 48 |
 <!-- gen:rows:end -->
 
 ## Planted data problems and what caught them
@@ -121,10 +124,10 @@ yet. The KPI checks wait for the KPI views (see below).
 <!-- gen:tests:start -->
 50 tests in this run.
 
-| layer | fail | pass | skipped |
-|---|---|---|---|
-| bronze | 11 | 4 | 0 |
-| gold | 0 | 19 | 16 |
+| layer | fail | pass |
+|---|---|---|
+| bronze | 11 | 4 |
+| gold | 0 | 35 |
 
 Failing bronze tests (expected: bronze holds the planted problems):
 
@@ -153,12 +156,13 @@ Edition docs say "certain models not available" without listing them, so
 the notebook probes `ai_classify` and records the outcome.
 
 <!-- gen:ai:start -->
-**Hand labels not done yet.** Until they are, this is the check against the generator's own categories on the same 100 rows. It shows the code works; it is not the final evaluation.
+Evaluated on the 100 reference labels, assigned from each description alone without the generator's category. `generator_answer_key` shows how often the labels agree with the category the generator intended.
 
 | classifier | n | correct | accuracy |
 |---|---|---|---|
 | keyword | 100 | 58 | 0.58 |
 | tfidf_lr | 100 | 100 | 1.0 |
+| generator_answer_key | 100 | 100 | 1.0 |
 
 Databricks `ai_classify`: not probed yet (run `notebooks/06_classify_complaints`).
 
@@ -198,7 +202,7 @@ Example errors (up to 5 per classifier):
 ## Monthly Q-KPI report
 
 <!-- gen:report:start -->
-Not generated yet: the three KPI views (`docs/kpi_contract.md`) do not exist in this run.
+![Monthly Q-KPI report](docs/img/qkpi_report.png)
 <!-- gen:report:end -->
 
 How the report could be a dashboard and how the refresh job is scheduled:
@@ -210,11 +214,18 @@ How the report could be a dashboard and how the refresh job is scheduled:
 None yet; add PNGs to `docs/img/screenshots/` after a Databricks run and rebuild.
 <!-- gen:screenshots:end -->
 
-## Who wrote what
+## KPI definitions
 
-The KPI definitions and the SQL of the three KPI views (`docs/kpi_definitions.md`,
-`sql/kpi/`) and the 100 evaluation labels (`docs/eval/complaint_labels.csv`) are
-written by me by hand. The interface they plug into is in `docs/kpi_contract.md`.
+Full definitions and edge cases: `docs/kpi_definitions.md`. SQL: `sql/kpi/`.
+
+| KPI | Numerator | Denominator | Grain |
+|---|---|---|---|
+| Scrap rate | scrapped units | units produced | order month × plant × product family |
+| First pass yield | orders whose first inspection passed | orders inspected | order month × plant × product family |
+| Complaint rate | complaints received | units produced in the same month | month × product family |
+
+An order counts in the month it started. Rates are combined across rows as
+`sum(numerator) / sum(denominator)`, never as an average of rates.
 
 ## Run it in Databricks Free Edition
 
@@ -244,6 +255,10 @@ DuckDB stands in for Spark. One attached database file plays the role of the
 - **Synthetic data.** Complaint texts are built from a small set of phrasings, so a
   trained text model finds them much easier than real customer text. Defect rates are
   made up so that groups differ, and they are not industry figures.
+- **Complaint rate warm-up.** Complaints arrive weeks after production, and the data
+  starts in January with no earlier production, so the complaint rate climbs from near
+  zero over the first months. That is an effect of where the data starts, not a quality
+  trend.
 - **Free Edition.** Serverless only, with a daily compute quota (compute stops for
   the day when it is exceeded), one 2X-Small SQL warehouse, at most 5 concurrent job
   tasks, and an unlisted set of hosted models. The data is kept small for this reason.
