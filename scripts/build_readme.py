@@ -22,7 +22,7 @@ def md(df):
 
 
 def blocks():
-    tr = pd.read_csv(RES / "test_results_latest.csv", keep_default_na=False)  # "null" is a category name
+    tr = pd.read_csv(RES / "test_results_latest.csv", keep_default_na=False, dtype={"run_id": str})  # "null" is a category name
     r0 = tr.iloc[0]
     run = f"Run `{r0.run_id}` on **{r0.engine}**, {str(r0.run_ts)[:19]} UTC."
     b = {}

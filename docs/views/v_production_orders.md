@@ -33,13 +33,13 @@ Same rows as silver (`row_count_matches`), unique `order_id`, no nulls in key an
 Generated from `qkpi_quality.test_results` by `notebooks/05_export_results`; do not edit by hand.
 
 <!-- test-status:start -->
-Run `68791e525452` at 2026-12-14 15:02:20 UTC on local DuckDB: 5 pass
+Run `521e98343651` at 2026-12-14 16:03:52 UTC on Databricks (Spark SQL, Delta): 5 pass
 
 | Test | Category | Status | Failing rows |
 |---|---|---|---|
 | `end_ts >= start_ts` | business_rule | pass | 0 |
 | `quantity_produced > 0` | business_rule | pass | 0 |
-| `not_null(order_id, plant, line, product_family)` | null | pass | 0 |
 | `row_count_matches(production_orders)` | row_count | pass | 0 |
 | `unique(order_id)` | uniqueness | pass | 0 |
+| `not_null(order_id, plant, line, product_family)` | nan | pass | 0 |
 <!-- test-status:end -->

@@ -1,4 +1,5 @@
 classifier,n,correct,accuracy
 keyword,100,58,0.58
 tfidf_lr,100,100,1.0
+ai_classify,100,94,0.94
 generator_answer_key,100,100,1.0

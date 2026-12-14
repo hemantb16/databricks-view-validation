@@ -1,0 +1,1 @@
+ai_classify available in Databricks Free Edition (run of 2026-12-14); accuracy row taken from notebooks/06_classify_complaints on Databricks.

@@ -14,8 +14,12 @@ Numbers in this file are filled in by `scripts/build_readme.py` from the CSV fil
 `results/`, which the pipeline writes. None is typed by hand.
 
 <!-- gen:run:start -->
-Run `inf` on **local DuckDB**, 2026-12-14 15:02:20 UTC.
+Run `521e98343651` on **Databricks (Spark SQL, Delta)**, 2026-12-14 16:03:52 UTC.
 <!-- gen:run:end -->
+
+The same code also runs locally on DuckDB, and the two runs reconcile exactly: all 50
+tests have the same status, failing-row count and failing keys, and the detection
+table and all eight monthly KPI tables are identical.
 
 ## Architecture
 
@@ -133,17 +137,17 @@ Failing bronze tests (expected: bronze holds the planted problems):
 
 | object_name | test_name | category | failing_rows |
 |---|---|---|---|
-| qkpi_bronze.customer_complaints | not_null(complaint_id, product_family, complaint_date, description) | null | 5 |
-| qkpi_bronze.inspections | not_null(inspection_id, order_id, result) | null | 6 |
-| qkpi_bronze.inspections | references(order_id -> production_orders.order_id) | referential | 12 |
-| qkpi_bronze.inspections | unique(inspection_id) | uniqueness | 8 |
-| qkpi_bronze.production_orders | end_ts >= start_ts | business_rule | 9 |
-| qkpi_bronze.production_orders | not_null(order_id, plant, line, product_family) | null | 8 |
-| qkpi_bronze.production_orders | quantity_produced > 0 | business_rule | 6 |
 | qkpi_bronze.production_orders | unique(order_id) | uniqueness | 15 |
+| qkpi_bronze.production_orders | not_null(order_id, plant, line, product_family) |  | 8 |
+| qkpi_bronze.production_orders | quantity_produced > 0 | business_rule | 6 |
+| qkpi_bronze.production_orders | end_ts >= start_ts | business_rule | 9 |
+| qkpi_bronze.inspections | unique(inspection_id) | uniqueness | 8 |
+| qkpi_bronze.inspections | not_null(inspection_id, order_id, result) |  | 6 |
+| qkpi_bronze.inspections | references(order_id -> production_orders.order_id) | referential | 12 |
+| qkpi_bronze.scrap | scrapped_quantity > 0 | business_rule | 4 |
 | qkpi_bronze.scrap | references(order_id -> production_orders.order_id) | referential | 7 |
 | qkpi_bronze.scrap | scrap_not_above_produced | reconciliation | 9 |
-| qkpi_bronze.scrap | scrapped_quantity > 0 | business_rule | 4 |
+| qkpi_bronze.customer_complaints | not_null(complaint_id, product_family, complaint_date, description) |  | 5 |
 <!-- gen:tests:end -->
 
 ## Complaint classification
@@ -151,9 +155,17 @@ Failing bronze tests (expected: bronze holds the planted problems):
 The complaint descriptions are classified into five defect categories by three
 methods: a hand-written keyword list (baseline), TF-IDF with logistic regression
 from scikit-learn (trained on the complaints outside the evaluation set), and the
-Databricks AI Function `ai_classify` where the workspace allows it. The Free
-Edition docs say "certain models not available" without listing them, so
-the notebook probes `ai_classify` and records the outcome.
+Databricks AI Function `ai_classify`. The Free Edition docs say "certain models
+not available" without listing them, so the notebook probes `ai_classify` first
+and records the outcome. It worked in Free Edition at no cost.
+
+How to read the results: `ai_classify` gets its score zero-shot, with no training
+data at all. TF-IDF scores higher only because it was trained on complaints written
+from the same small set of phrasings as the test set. On real customer text, where
+phrasings do not repeat, that advantage would largely disappear. The keyword list
+fails mostly on complaints that describe a symptom without the obvious word
+("lift arm drifts down") or mention another category only to rule it out
+("no oil leaks visible").
 
 <!-- gen:ai:start -->
 Evaluated on the 100 reference labels, assigned from each description alone without the generator's category. `generator_answer_key` shows how often the labels agree with the category the generator intended.
@@ -162,9 +174,10 @@ Evaluated on the 100 reference labels, assigned from each description alone with
 |---|---|---|---|
 | keyword | 100 | 58 | 0.58 |
 | tfidf_lr | 100 | 100 | 1.0 |
+| ai_classify | 100 | 94 | 0.94 |
 | generator_answer_key | 100 | 100 | 1.0 |
 
-Databricks `ai_classify`: not probed yet (run `notebooks/06_classify_complaints`).
+Databricks `ai_classify`: ai_classify available in Databricks Free Edition (run of 2026-12-14); accuracy row taken from notebooks/06_classify_complaints on Databricks.
 
 Confusion matrix, keyword baseline (rows = label, columns = predicted):
 
@@ -211,7 +224,15 @@ How the report could be a dashboard and how the refresh job is scheduled:
 ## Screenshots
 
 <!-- gen:screenshots:start -->
-None yet; add PNGs to `docs/img/screenshots/` after a Databricks run and rebuild.
+![1_planted_problems](docs/img/screenshots/1_planted_problems.png)
+
+![2_cleaning_log](docs/img/screenshots/2_cleaning_log.png)
+
+![3_gold_views](docs/img/screenshots/3_gold_views.png)
+
+![4_classifier_accuracy](docs/img/screenshots/4_classifier_accuracy.png)
+
+![5_qkpi_report](docs/img/screenshots/5_qkpi_report.png)
 <!-- gen:screenshots:end -->
 
 ## KPI definitions
@@ -264,9 +285,9 @@ DuckDB stands in for Spark. One attached database file plays the role of the
   tasks, and an unlisted set of hosted models. The data is kept small for this reason.
 - **Free Edition data use.** Databricks may use data in Free Edition workspaces, which
   is one reason every row here is generated by code.
-- **Local vs Databricks.** Local numbers come from DuckDB. The data is identical
-  (same seed), but the run line at the top says which engine produced the figures in
-  this file.
+- **Classifier detail.** The confusion matrices and example errors below the accuracy
+  table are from the keyword and TF-IDF classifiers. For `ai_classify`, this file
+  shows only the accuracy from the Databricks run.
 
 ## Sources and licences
 

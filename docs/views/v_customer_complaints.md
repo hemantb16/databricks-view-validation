@@ -32,11 +32,11 @@ Same rows as silver, unique `complaint_id`, no nulls in id, family, date and des
 Generated from `qkpi_quality.test_results` by `notebooks/05_export_results`; do not edit by hand.
 
 <!-- test-status:start -->
-Run `68791e525452` at 2026-12-14 15:02:20 UTC on local DuckDB: 3 pass
+Run `521e98343651` at 2026-12-14 16:03:52 UTC on Databricks (Spark SQL, Delta): 3 pass
 
 | Test | Category | Status | Failing rows |
 |---|---|---|---|
-| `not_null(complaint_id, product_family, complaint_date, description)` | null | pass | 0 |
 | `row_count_matches(customer_complaints)` | row_count | pass | 0 |
 | `unique(complaint_id)` | uniqueness | pass | 0 |
+| `not_null(complaint_id, product_family, complaint_date, description)` | nan | pass | 0 |
 <!-- test-status:end -->
