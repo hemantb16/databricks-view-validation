@@ -22,16 +22,16 @@ def export_results(engine, out_dir):
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     results = latest_results(engine)
-    results.to_csv(out / "test_results_latest.csv", index=False)
+    results.to_csv(out / "test_results_latest.csv", index=False, lineterminator="\n")
 
     manifest = engine.query_df("SELECT * FROM {catalog}.qkpi_quality.planted_problems ORDER BY ALL")
     quarantine = engine.query_df("SELECT * FROM {catalog}.qkpi_silver.quarantine")
     detail, summary = detection_table(manifest, results, quarantine)
-    detail.to_csv(out / "planted_problems.csv", index=False)
-    summary.to_csv(out / "detection_summary.csv", index=False)
+    detail.to_csv(out / "planted_problems.csv", index=False, lineterminator="\n")
+    summary.to_csv(out / "detection_summary.csv", index=False, lineterminator="\n")
 
     engine.query_df("SELECT * FROM {catalog}.qkpi_quality.cleaning_log ORDER BY ALL").to_csv(
-        out / "cleaning_log.csv", index=False)
+        out / "cleaning_log.csv", index=False, lineterminator="\n")
 
     counts = []
     for layer, objs in LAYER_TABLES.items():
@@ -40,5 +40,5 @@ def export_results(engine, out_dir):
             if engine.exists(t):
                 counts.append({"layer": layer, "object": o, "rows": engine.sql(f"SELECT count(*) FROM {t}")[0][0]})
     import pandas as pd
-    pd.DataFrame(counts).to_csv(out / "row_counts.csv", index=False)
+    pd.DataFrame(counts).to_csv(out / "row_counts.csv", index=False, lineterminator="\n")
     return results, summary

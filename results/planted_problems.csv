@@ -1,84 +1,84 @@
 table_name,record_key,problem_type,detail,caught_by,quarantined_by
-customer_complaints,CC00065,null_key_attribute,product_family is null,"not_null(complaint_id, product_family, complaint_date, description)",R02_missing_attribute
-customer_complaints,CC00431,null_key_attribute,product_family is null,"not_null(complaint_id, product_family, complaint_date, description)",R02_missing_attribute
-customer_complaints,CC00647,null_key_attribute,product_family is null,"not_null(complaint_id, product_family, complaint_date, description)",R02_missing_attribute
-customer_complaints,CC00882,null_key_attribute,product_family is null,"not_null(complaint_id, product_family, complaint_date, description)",R02_missing_attribute
-customer_complaints,CC01147,null_key_attribute,product_family is null,"not_null(complaint_id, product_family, complaint_date, description)",R02_missing_attribute
-inspections,IN0000732,null_key_attribute,result is null,"not_null(inspection_id, order_id, result)",R02_missing_attribute
-inspections,IN0000791,null_key_attribute,result is null,"not_null(inspection_id, order_id, result)",R02_missing_attribute
-inspections,IN0000952,null_key_attribute,result is null,"not_null(inspection_id, order_id, result)",R02_missing_attribute
-inspections,IN0000990,null_key_attribute,result is null,"not_null(inspection_id, order_id, result)",R02_missing_attribute
-inspections,IN0001088,null_key_attribute,result is null,"not_null(inspection_id, order_id, result)",R02_missing_attribute
-inspections,IN0001103,null_key_attribute,result is null,"not_null(inspection_id, order_id, result)",R02_missing_attribute
-inspections,IN0002040,orphan_key,order_id not in production_orders,references(order_id -> production_orders.order_id),R06_orphan_order
-inspections,IN0002391,orphan_key,order_id not in production_orders,references(order_id -> production_orders.order_id),R06_orphan_order
-inspections,IN0002412,orphan_key,order_id not in production_orders,references(order_id -> production_orders.order_id),R06_orphan_order
-inspections,IN0002615,orphan_key,order_id not in production_orders,references(order_id -> production_orders.order_id),R06_orphan_order
-inspections,IN0002868,orphan_key,order_id not in production_orders,references(order_id -> production_orders.order_id),R06_orphan_order
-inspections,IN0002923,orphan_key,order_id not in production_orders,references(order_id -> production_orders.order_id),R06_orphan_order
-inspections,IN0003092,orphan_key,order_id not in production_orders,references(order_id -> production_orders.order_id),R06_orphan_order
-inspections,IN0003143,orphan_key,order_id not in production_orders,references(order_id -> production_orders.order_id),R06_orphan_order
-inspections,IN0003397,orphan_key,order_id not in production_orders,references(order_id -> production_orders.order_id),R06_orphan_order
-inspections,IN0003590,orphan_key,order_id not in production_orders,references(order_id -> production_orders.order_id),R06_orphan_order
-inspections,IN0003701,orphan_key,order_id not in production_orders,references(order_id -> production_orders.order_id),R06_orphan_order
-inspections,IN0003985,orphan_key,order_id not in production_orders,references(order_id -> production_orders.order_id),R06_orphan_order
-inspections,IN0004062,duplicate,exact duplicate row,unique(inspection_id),R01_duplicate
-inspections,IN0004598,duplicate,exact duplicate row,unique(inspection_id),R01_duplicate
-inspections,IN0005222,duplicate,exact duplicate row,unique(inspection_id),R01_duplicate
-inspections,IN0005247,duplicate,exact duplicate row,unique(inspection_id),R01_duplicate
+customer_complaints,CC00359,null_key_attribute,product_family is null,"not_null(complaint_id, product_family, complaint_date, description)",R02_missing_attribute
+customer_complaints,CC00508,null_key_attribute,product_family is null,"not_null(complaint_id, product_family, complaint_date, description)",R02_missing_attribute
+customer_complaints,CC00510,null_key_attribute,product_family is null,"not_null(complaint_id, product_family, complaint_date, description)",R02_missing_attribute
+customer_complaints,CC00986,null_key_attribute,product_family is null,"not_null(complaint_id, product_family, complaint_date, description)",R02_missing_attribute
+customer_complaints,CC01279,null_key_attribute,product_family is null,"not_null(complaint_id, product_family, complaint_date, description)",R02_missing_attribute
+inspections,IN0000108,null_key_attribute,result is null,"not_null(inspection_id, order_id, result)",R02_missing_attribute
+inspections,IN0000282,null_key_attribute,result is null,"not_null(inspection_id, order_id, result)",R02_missing_attribute
+inspections,IN0000707,null_key_attribute,result is null,"not_null(inspection_id, order_id, result)",R02_missing_attribute
+inspections,IN0000808,null_key_attribute,result is null,"not_null(inspection_id, order_id, result)",R02_missing_attribute
+inspections,IN0001277,null_key_attribute,result is null,"not_null(inspection_id, order_id, result)",R02_missing_attribute
+inspections,IN0001344,null_key_attribute,result is null,"not_null(inspection_id, order_id, result)",R02_missing_attribute
+inspections,IN0001703,orphan_key,order_id not in production_orders,references(order_id -> production_orders.order_id),R06_orphan_order
+inspections,IN0001855,orphan_key,order_id not in production_orders,references(order_id -> production_orders.order_id),R06_orphan_order
+inspections,IN0002173,orphan_key,order_id not in production_orders,references(order_id -> production_orders.order_id),R06_orphan_order
+inspections,IN0002313,orphan_key,order_id not in production_orders,references(order_id -> production_orders.order_id),R06_orphan_order
+inspections,IN0002335,orphan_key,order_id not in production_orders,references(order_id -> production_orders.order_id),R06_orphan_order
+inspections,IN0002468,orphan_key,order_id not in production_orders,references(order_id -> production_orders.order_id),R06_orphan_order
+inspections,IN0002502,orphan_key,order_id not in production_orders,references(order_id -> production_orders.order_id),R06_orphan_order
+inspections,IN0002522,orphan_key,order_id not in production_orders,references(order_id -> production_orders.order_id),R06_orphan_order
+inspections,IN0002720,orphan_key,order_id not in production_orders,references(order_id -> production_orders.order_id),R06_orphan_order
+inspections,IN0002722,orphan_key,order_id not in production_orders,references(order_id -> production_orders.order_id),R06_orphan_order
+inspections,IN0002895,orphan_key,order_id not in production_orders,references(order_id -> production_orders.order_id),R06_orphan_order
+inspections,IN0003000,orphan_key,order_id not in production_orders,references(order_id -> production_orders.order_id),R06_orphan_order
+inspections,IN0003389,duplicate,exact duplicate row,unique(inspection_id),R01_duplicate
+inspections,IN0003544,duplicate,exact duplicate row,unique(inspection_id),R01_duplicate
+inspections,IN0003770,duplicate,exact duplicate row,unique(inspection_id),R01_duplicate
+inspections,IN0004484,duplicate,exact duplicate row,unique(inspection_id),R01_duplicate
+inspections,IN0004552,duplicate,exact duplicate row,unique(inspection_id),R01_duplicate
 inspections,IN0005273,duplicate,exact duplicate row,unique(inspection_id),R01_duplicate
-inspections,IN0005464,duplicate,exact duplicate row,unique(inspection_id),R01_duplicate
-inspections,IN0005478,duplicate,exact duplicate row,unique(inspection_id),R01_duplicate
-inspections,IN0005624,duplicate,exact duplicate row,unique(inspection_id),R01_duplicate
-production_orders,PO000119,dates_out_of_order,end_ts before start_ts,end_ts >= start_ts,R04_dates_out_of_order
-production_orders,PO000427,duplicate,exact duplicate row,unique(order_id),R01_duplicate
-production_orders,PO000467,duplicate,exact duplicate row,unique(order_id),R01_duplicate
-production_orders,PO000515,negative_quantity,quantity_produced < 0,quantity_produced > 0,R03_non_positive_qty
-production_orders,PO000848,dates_out_of_order,end_ts before start_ts,end_ts >= start_ts,R04_dates_out_of_order
-production_orders,PO000908,duplicate,exact duplicate row,unique(order_id),R01_duplicate
-production_orders,PO000935,null_key_attribute,plant is null,"not_null(order_id, plant, line, product_family)",R02_missing_attribute
-production_orders,PO001343,duplicate,exact duplicate row,unique(order_id),R01_duplicate
-production_orders,PO001346,dates_out_of_order,end_ts before start_ts,end_ts >= start_ts,R04_dates_out_of_order
-production_orders,PO001470,dates_out_of_order,end_ts before start_ts,end_ts >= start_ts,R04_dates_out_of_order
-production_orders,PO001545,negative_quantity,quantity_produced < 0,quantity_produced > 0,R03_non_positive_qty
-production_orders,PO001767,negative_quantity,quantity_produced < 0,quantity_produced > 0,R03_non_positive_qty
-production_orders,PO002077,dates_out_of_order,end_ts before start_ts,end_ts >= start_ts,R04_dates_out_of_order
-production_orders,PO002337,null_key_attribute,plant is null,"not_null(order_id, plant, line, product_family)",R02_missing_attribute
-production_orders,PO002608,duplicate,exact duplicate row,unique(order_id),R01_duplicate
-production_orders,PO002620,negative_quantity,quantity_produced < 0,quantity_produced > 0,R03_non_positive_qty
-production_orders,PO002661,dates_out_of_order,end_ts before start_ts,end_ts >= start_ts,R04_dates_out_of_order
-production_orders,PO002816,null_key_attribute,plant is null,"not_null(order_id, plant, line, product_family)",R02_missing_attribute
-production_orders,PO002851,duplicate,exact duplicate row,unique(order_id),R01_duplicate
-production_orders,PO002946,null_key_attribute,plant is null,"not_null(order_id, plant, line, product_family)",R02_missing_attribute
-production_orders,PO003009,duplicate,exact duplicate row,unique(order_id),R01_duplicate
-production_orders,PO003077,duplicate,exact duplicate row,unique(order_id),R01_duplicate
-production_orders,PO003242,negative_quantity,quantity_produced < 0,quantity_produced > 0,R03_non_positive_qty
-production_orders,PO003571,duplicate,exact duplicate row,unique(order_id),R01_duplicate
-production_orders,PO003632,dates_out_of_order,end_ts before start_ts,end_ts >= start_ts,R04_dates_out_of_order
-production_orders,PO004125,null_key_attribute,plant is null,"not_null(order_id, plant, line, product_family)",R02_missing_attribute
-production_orders,PO004145,null_key_attribute,plant is null,"not_null(order_id, plant, line, product_family)",R02_missing_attribute
-production_orders,PO004375,dates_out_of_order,end_ts before start_ts,end_ts >= start_ts,R04_dates_out_of_order
-production_orders,PO004399,dates_out_of_order,end_ts before start_ts,end_ts >= start_ts,R04_dates_out_of_order
-production_orders,PO004554,null_key_attribute,plant is null,"not_null(order_id, plant, line, product_family)",R02_missing_attribute
-production_orders,PO004615,duplicate,exact duplicate row,unique(order_id),R01_duplicate
-production_orders,PO004820,negative_quantity,quantity_produced < 0,quantity_produced > 0,R03_non_positive_qty
-production_orders,PO004830,duplicate,exact duplicate row,unique(order_id),R01_duplicate
-production_orders,PO005479,null_key_attribute,plant is null,"not_null(order_id, plant, line, product_family)",R02_missing_attribute
-production_orders,PO005525,duplicate,exact duplicate row,unique(order_id),R01_duplicate
-production_orders,PO005872,duplicate,exact duplicate row,unique(order_id),R01_duplicate
-production_orders,PO005941,duplicate,exact duplicate row,unique(order_id),R01_duplicate
-production_orders,PO005967,duplicate,exact duplicate row,unique(order_id),R01_duplicate
-scrap,SC000105,orphan_key,order_id not in production_orders,references(order_id -> production_orders.order_id),R06_orphan_order
-scrap,SC000268,orphan_key,order_id not in production_orders,references(order_id -> production_orders.order_id),R06_orphan_order
-scrap,SC000274,orphan_key,order_id not in production_orders,references(order_id -> production_orders.order_id),R06_orphan_order
-scrap,SC000296,orphan_key,order_id not in production_orders,references(order_id -> production_orders.order_id),R06_orphan_order
-scrap,SC000437,orphan_key,order_id not in production_orders,references(order_id -> production_orders.order_id),R06_orphan_order
-scrap,SC000486,orphan_key,order_id not in production_orders,references(order_id -> production_orders.order_id),R06_orphan_order
-scrap,SC000722,orphan_key,order_id not in production_orders,references(order_id -> production_orders.order_id),R06_orphan_order
-scrap,SC001508,negative_quantity,scrapped_quantity < 0,scrapped_quantity > 0,R03_non_positive_qty
-scrap,SC001551,negative_quantity,scrapped_quantity < 0,scrapped_quantity > 0,R03_non_positive_qty
-scrap,SC001623,negative_quantity,scrapped_quantity < 0,scrapped_quantity > 0,R03_non_positive_qty
-scrap,SC001691,negative_quantity,scrapped_quantity < 0,scrapped_quantity > 0,R03_non_positive_qty
+inspections,IN0005498,duplicate,exact duplicate row,unique(inspection_id),R01_duplicate
+inspections,IN0006208,duplicate,exact duplicate row,unique(inspection_id),R01_duplicate
+production_orders,PO000191,dates_out_of_order,end_ts before start_ts,end_ts >= start_ts,R04_dates_out_of_order
+production_orders,PO000234,dates_out_of_order,end_ts before start_ts,end_ts >= start_ts,R04_dates_out_of_order
+production_orders,PO000439,null_key_attribute,plant is null,"not_null(order_id, plant, line, product_family)",R02_missing_attribute
+production_orders,PO000465,null_key_attribute,plant is null,"not_null(order_id, plant, line, product_family)",R02_missing_attribute
+production_orders,PO000566,duplicate,exact duplicate row,unique(order_id),R01_duplicate
+production_orders,PO000687,negative_quantity,quantity_produced < 0,quantity_produced > 0,R03_non_positive_qty
+production_orders,PO000984,duplicate,exact duplicate row,unique(order_id),R01_duplicate
+production_orders,PO000987,negative_quantity,quantity_produced < 0,quantity_produced > 0,R03_non_positive_qty
+production_orders,PO001019,duplicate,exact duplicate row,unique(order_id),R01_duplicate
+production_orders,PO001468,duplicate,exact duplicate row,unique(order_id),R01_duplicate
+production_orders,PO001582,dates_out_of_order,end_ts before start_ts,end_ts >= start_ts,R04_dates_out_of_order
+production_orders,PO001602,duplicate,exact duplicate row,unique(order_id),R01_duplicate
+production_orders,PO001724,dates_out_of_order,end_ts before start_ts,end_ts >= start_ts,R04_dates_out_of_order
+production_orders,PO001816,dates_out_of_order,end_ts before start_ts,end_ts >= start_ts,R04_dates_out_of_order
+production_orders,PO003078,duplicate,exact duplicate row,unique(order_id),R01_duplicate
+production_orders,PO003138,dates_out_of_order,end_ts before start_ts,end_ts >= start_ts,R04_dates_out_of_order
+production_orders,PO003206,duplicate,exact duplicate row,unique(order_id),R01_duplicate
+production_orders,PO003549,duplicate,exact duplicate row,unique(order_id),R01_duplicate
+production_orders,PO003586,duplicate,exact duplicate row,unique(order_id),R01_duplicate
+production_orders,PO003871,null_key_attribute,plant is null,"not_null(order_id, plant, line, product_family)",R02_missing_attribute
+production_orders,PO003877,dates_out_of_order,end_ts before start_ts,end_ts >= start_ts,R04_dates_out_of_order
+production_orders,PO003926,null_key_attribute,plant is null,"not_null(order_id, plant, line, product_family)",R02_missing_attribute
+production_orders,PO004007,duplicate,exact duplicate row,unique(order_id),R01_duplicate
+production_orders,PO004018,negative_quantity,quantity_produced < 0,quantity_produced > 0,R03_non_positive_qty
+production_orders,PO004331,duplicate,exact duplicate row,unique(order_id),R01_duplicate
+production_orders,PO004465,duplicate,exact duplicate row,unique(order_id),R01_duplicate
+production_orders,PO004693,dates_out_of_order,end_ts before start_ts,end_ts >= start_ts,R04_dates_out_of_order
+production_orders,PO004854,dates_out_of_order,end_ts before start_ts,end_ts >= start_ts,R04_dates_out_of_order
+production_orders,PO004857,negative_quantity,quantity_produced < 0,quantity_produced > 0,R03_non_positive_qty
+production_orders,PO005079,null_key_attribute,plant is null,"not_null(order_id, plant, line, product_family)",R02_missing_attribute
+production_orders,PO005085,duplicate,exact duplicate row,unique(order_id),R01_duplicate
+production_orders,PO005187,null_key_attribute,plant is null,"not_null(order_id, plant, line, product_family)",R02_missing_attribute
+production_orders,PO005300,negative_quantity,quantity_produced < 0,quantity_produced > 0,R03_non_positive_qty
+production_orders,PO005346,duplicate,exact duplicate row,unique(order_id),R01_duplicate
+production_orders,PO005426,negative_quantity,quantity_produced < 0,quantity_produced > 0,R03_non_positive_qty
+production_orders,PO005456,null_key_attribute,plant is null,"not_null(order_id, plant, line, product_family)",R02_missing_attribute
+production_orders,PO005713,duplicate,exact duplicate row,unique(order_id),R01_duplicate
+production_orders,PO005788,null_key_attribute,plant is null,"not_null(order_id, plant, line, product_family)",R02_missing_attribute
+scrap,SC000017,orphan_key,order_id not in production_orders,references(order_id -> production_orders.order_id),R06_orphan_order
+scrap,SC000081,orphan_key,order_id not in production_orders,references(order_id -> production_orders.order_id),R06_orphan_order
+scrap,SC000112,orphan_key,order_id not in production_orders,references(order_id -> production_orders.order_id),R06_orphan_order
+scrap,SC000416,orphan_key,order_id not in production_orders,references(order_id -> production_orders.order_id),R06_orphan_order
+scrap,SC000644,orphan_key,order_id not in production_orders,references(order_id -> production_orders.order_id),R06_orphan_order
+scrap,SC000792,orphan_key,order_id not in production_orders,references(order_id -> production_orders.order_id),R06_orphan_order
+scrap,SC001463,orphan_key,order_id not in production_orders,references(order_id -> production_orders.order_id),R06_orphan_order
+scrap,SC001476,negative_quantity,scrapped_quantity < 0,scrapped_quantity > 0,R03_non_positive_qty
+scrap,SC001742,negative_quantity,scrapped_quantity < 0,scrapped_quantity > 0,R03_non_positive_qty
+scrap,SC001814,negative_quantity,scrapped_quantity < 0,scrapped_quantity > 0,R03_non_positive_qty
+scrap,SC001948,negative_quantity,scrapped_quantity < 0,scrapped_quantity > 0,R03_non_positive_qty
 scrap,SC001987,scrap_exceeds_produced,scrapped_quantity > order quantity_produced,scrap_not_above_produced,R07_scrap_exceeds_order
 scrap,SC001988,scrap_exceeds_produced,scrapped_quantity > order quantity_produced,scrap_not_above_produced,R07_scrap_exceeds_order
 scrap,SC001989,scrap_exceeds_produced,scrapped_quantity > order quantity_produced,scrap_not_above_produced,R07_scrap_exceeds_order

@@ -1,0 +1,7 @@
+,leakage,dimensional,surface_damage,noise_vibration,pressure_loss,unclassified
+true:leakage,15,0,0,0,0,1
+true:dimensional,3,7,1,1,1,9
+true:surface_damage,4,2,12,0,1,3
+true:noise_vibration,2,0,1,14,0,2
+true:pressure_loss,1,4,1,1,10,4
+true:unclassified,0,0,0,0,0,0

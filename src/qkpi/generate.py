@@ -55,6 +55,12 @@ PHRASES = {
 }
 PARTS = {"gear_pump": "pump", "control_valve": "valve", "cylinder": "cylinder", "hose_assembly": "hose fitting"}
 OPENERS = ["", "Customer reports: ", "Field service note: ", "Dear support, ", "Urgent: ", "Complaint from site: "]
+# Context sentences that name ANOTHER category's symptom while ruling it out, as real complaints do.
+DISTRACTORS = {
+    "leakage": " No oil leaks visible.", "dimensional": " Dimensions were checked and fit.",
+    "surface_damage": " Paint and surface look fine.", "noise_vibration": " No unusual noise.",
+    "pressure_loss": " Pressure reading was normal at start-up.",
+}
 CLOSERS = ["", " Please advise.", " Unit was installed last month.", " Second time this happened.",
            " We need a replacement quickly.", " Photos attached in the portal."]
 
@@ -124,7 +130,10 @@ def _complaints(rng, orders, n_complaints):
     for i, o in enumerate(picked.itertuples(), 1):
         cat = rng.choice(CATEGORIES)
         text = rng.choice(PHRASES[cat]).format(part=PARTS[o.product_family])
-        text = rng.choice(OPENERS) + text[0].upper() + text[1:] + "." + rng.choice(CLOSERS)
+        text = rng.choice(OPENERS) + text[0].upper() + text[1:] + "."
+        if rng.random() < 0.3:
+            text += DISTRACTORS[rng.choice([c for c in CATEGORIES if c != cat])]
+        text += rng.choice(CLOSERS)
         rows.append({
             "complaint_id": f"CC{i:05d}",
             "product_family": o.product_family,

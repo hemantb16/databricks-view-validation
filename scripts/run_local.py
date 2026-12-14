@@ -17,6 +17,7 @@ from qkpi.validate import run_checks, save_results  # noqa: E402
 from qkpi.export import export_results  # noqa: E402
 from tests.checks import suite  # noqa: E402
 from qkpi.docs import update_view_docs  # noqa: E402
+from qkpi.classify import run_evaluation  # noqa: E402
 
 
 def run_sql_dir(engine, folder):
@@ -37,6 +38,9 @@ def main():
     results, summary = export_results(engine, ROOT / "results")
     print(results.groupby(["layer", "status"]).size().to_string())
     print("docs updated:", update_view_docs(results, ROOT / "docs" / "views"))
+    complaints = engine.query_df("SELECT * FROM {catalog}.qkpi_silver.customer_complaints ORDER BY complaint_id")
+    print("AI evaluation:", run_evaluation(complaints, ROOT / "docs" / "eval" / "complaint_labels.csv",
+                                           ROOT / "results"))
     return engine
 
 
