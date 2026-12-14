@@ -240,7 +240,7 @@ Example errors (up to 5 per classifier):
 The refresh runs as the Databricks job `qkpi_refresh` (silver → views → validate →
 export → report), scheduled for 06:00 on the 1st of every month. The validate task
 stops the job if any gold test fails, so a broken view never reaches the report. The
-first run succeeded on Free Edition (screenshot 6 below). Setup and the dashboard
+first run succeeded on Free Edition, every task green (screenshots 6 and 7 below). Setup and the dashboard
 option: `docs/report_and_job.md`.
 
 ## Screenshots
@@ -257,6 +257,8 @@ option: `docs/report_and_job.md`.
 ![5_qkpi_report](docs/img/screenshots/5_qkpi_report.png)
 
 ![6_job_run](docs/img/screenshots/6_job_run.png)
+
+![7_job_tasks](docs/img/screenshots/7_job_tasks.png)
 <!-- gen:screenshots:end -->
 
 ## KPI definitions
