@@ -18,6 +18,7 @@ from qkpi.export import export_results  # noqa: E402
 from tests.checks import suite  # noqa: E402
 from qkpi.docs import update_view_docs  # noqa: E402
 from qkpi.classify import run_evaluation  # noqa: E402
+from qkpi.report import build_report, missing_views  # noqa: E402
 
 
 def run_sql_dir(engine, folder):
@@ -41,6 +42,8 @@ def main():
     complaints = engine.query_df("SELECT * FROM {catalog}.qkpi_silver.customer_complaints ORDER BY complaint_id")
     print("AI evaluation:", run_evaluation(complaints, ROOT / "docs" / "eval" / "complaint_labels.csv",
                                            ROOT / "results"))
+    if build_report(engine, ROOT / "results", ROOT / "docs" / "img" / "qkpi_report.png") is None:
+        print("report skipped, KPI views missing:", missing_views(engine))
     return engine
 
 
