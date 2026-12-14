@@ -1,0 +1,14 @@
+layer,object,rows
+bronze,production_orders,6015
+bronze,inspections,6367
+bronze,scrap,1991
+bronze,customer_complaints,1119
+silver,production_orders,5977
+silver,inspections,6315
+silver,scrap,1963
+silver,customer_complaints,1114
+silver,quarantine,123
+gold,v_production_orders,5977
+gold,v_inspections,6315
+gold,v_scrap,1963
+gold,v_customer_complaints,1114

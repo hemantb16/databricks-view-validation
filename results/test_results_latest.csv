@@ -1,0 +1,51 @@
+run_id,run_ts,engine,object_name,layer,test_name,category,status,failing_rows,failing_keys,message
+3306bf9defa2,2026-12-14 14:48:46.195538,local DuckDB,qkpi_bronze.customer_complaints,bronze,"not_null(complaint_id, product_family, complaint_date, description)",null,fail,5,"CC00431,CC00065,CC00882,CC00647,CC01147",
+3306bf9defa2,2026-12-14 14:48:46.195538,local DuckDB,qkpi_bronze.customer_complaints,bronze,unique(complaint_id),uniqueness,pass,0,,
+3306bf9defa2,2026-12-14 14:48:46.195538,local DuckDB,qkpi_bronze.inspections,bronze,"not_null(inspection_id, order_id, result)",null,fail,6,"IN0000990,IN0001088,IN0000732,IN0000791,IN0001103,IN0000952",
+3306bf9defa2,2026-12-14 14:48:46.195538,local DuckDB,qkpi_bronze.inspections,bronze,references(order_id -> production_orders.order_id),referential,fail,12,"IN0002615,IN0002412,IN0002923,IN0002868,IN0003985,IN0002040,IN0003092,IN0003590,IN0003143,IN0003397,IN0002391,IN0003701",
+3306bf9defa2,2026-12-14 14:48:46.195538,local DuckDB,qkpi_bronze.inspections,bronze,"result in (pass, rework, fail)",business_rule,pass,0,,
+3306bf9defa2,2026-12-14 14:48:46.195538,local DuckDB,qkpi_bronze.inspections,bronze,unique(inspection_id),uniqueness,fail,8,"IN0005478,IN0004598,IN0005464,IN0005624,IN0005273,IN0005222,IN0004062,IN0005247",
+3306bf9defa2,2026-12-14 14:48:46.195538,local DuckDB,qkpi_bronze.production_orders,bronze,end_ts >= start_ts,business_rule,fail,9,"PO002661,PO001346,PO002077,PO003632,PO004399,PO000119,PO000848,PO001470,PO004375",
+3306bf9defa2,2026-12-14 14:48:46.195538,local DuckDB,qkpi_bronze.production_orders,bronze,"not_null(order_id, plant, line, product_family)",null,fail,8,"PO004125,PO002946,PO005479,PO004554,PO002816,PO000935,PO004145,PO002337",
+3306bf9defa2,2026-12-14 14:48:46.195538,local DuckDB,qkpi_bronze.production_orders,bronze,quantity_produced > 0,business_rule,fail,6,"PO000515,PO004820,PO001545,PO003242,PO002620,PO001767",
+3306bf9defa2,2026-12-14 14:48:46.195538,local DuckDB,qkpi_bronze.production_orders,bronze,unique(order_id),uniqueness,fail,15,"PO002608,PO003571,PO003009,PO000467,PO004615,PO001343,PO002851,PO005967,PO005872,PO005941,PO005525,PO003077,PO000908,PO000427,PO004830",
+3306bf9defa2,2026-12-14 14:48:46.195538,local DuckDB,qkpi_bronze.scrap,bronze,"not_null(scrap_id, order_id, scrapped_quantity)",null,pass,0,,
+3306bf9defa2,2026-12-14 14:48:46.195538,local DuckDB,qkpi_bronze.scrap,bronze,references(order_id -> production_orders.order_id),referential,fail,7,"SC000105,SC000486,SC000274,SC000296,SC000437,SC000722,SC000268",
+3306bf9defa2,2026-12-14 14:48:46.195538,local DuckDB,qkpi_bronze.scrap,bronze,scrap_not_above_produced,reconciliation,fail,12,"SC001054,SC001991,SC001987,SC001988,SC000523,SC001990,SC000733,SC000522,SC001055,SC001989,SC000705,SC000640",
+3306bf9defa2,2026-12-14 14:48:46.195538,local DuckDB,qkpi_bronze.scrap,bronze,scrapped_quantity > 0,business_rule,fail,4,"SC001508,SC001551,SC001623,SC001691",
+3306bf9defa2,2026-12-14 14:48:46.195538,local DuckDB,qkpi_bronze.scrap,bronze,unique(scrap_id),uniqueness,pass,0,,
+3306bf9defa2,2026-12-14 14:48:46.195538,local DuckDB,qkpi_gold.kpi_complaint_rate,gold,"not_null(month, product_family, numerator, denominator, rate)",null,skipped,0,,object does not exist
+3306bf9defa2,2026-12-14 14:48:46.195538,local DuckDB,qkpi_gold.kpi_complaint_rate,gold,rate = numerator / denominator,reconciliation,skipped,0,,object does not exist
+3306bf9defa2,2026-12-14 14:48:46.195538,local DuckDB,qkpi_gold.kpi_complaint_rate,gold,rate between 0 and 1,business_rule,skipped,0,,object does not exist
+3306bf9defa2,2026-12-14 14:48:46.195538,local DuckDB,qkpi_gold.kpi_complaint_rate,gold,total complaints = v_customer_complaints,reconciliation,skipped,0,,object does not exist
+3306bf9defa2,2026-12-14 14:48:46.195538,local DuckDB,qkpi_gold.kpi_complaint_rate,gold,"unique(month, product_family)",uniqueness,skipped,0,,object does not exist
+3306bf9defa2,2026-12-14 14:48:46.195538,local DuckDB,qkpi_gold.kpi_first_pass_yield,gold,inspected orders = v_inspections,reconciliation,skipped,0,,object does not exist
+3306bf9defa2,2026-12-14 14:48:46.195538,local DuckDB,qkpi_gold.kpi_first_pass_yield,gold,"not_null(month, plant, product_family, numerator, denominator, rate)",null,skipped,0,,object does not exist
+3306bf9defa2,2026-12-14 14:48:46.195538,local DuckDB,qkpi_gold.kpi_first_pass_yield,gold,rate = numerator / denominator,reconciliation,skipped,0,,object does not exist
+3306bf9defa2,2026-12-14 14:48:46.195538,local DuckDB,qkpi_gold.kpi_first_pass_yield,gold,rate between 0 and 1,business_rule,skipped,0,,object does not exist
+3306bf9defa2,2026-12-14 14:48:46.195538,local DuckDB,qkpi_gold.kpi_first_pass_yield,gold,"unique(month, plant, product_family)",uniqueness,skipped,0,,object does not exist
+3306bf9defa2,2026-12-14 14:48:46.195538,local DuckDB,qkpi_gold.kpi_scrap_rate,gold,"not_null(month, plant, product_family, numerator, denominator, rate)",null,skipped,0,,object does not exist
+3306bf9defa2,2026-12-14 14:48:46.195538,local DuckDB,qkpi_gold.kpi_scrap_rate,gold,rate = numerator / denominator,reconciliation,skipped,0,,object does not exist
+3306bf9defa2,2026-12-14 14:48:46.195538,local DuckDB,qkpi_gold.kpi_scrap_rate,gold,rate between 0 and 1,business_rule,skipped,0,,object does not exist
+3306bf9defa2,2026-12-14 14:48:46.195538,local DuckDB,qkpi_gold.kpi_scrap_rate,gold,total produced = v_production_orders,reconciliation,skipped,0,,object does not exist
+3306bf9defa2,2026-12-14 14:48:46.195538,local DuckDB,qkpi_gold.kpi_scrap_rate,gold,total scrap = v_scrap,reconciliation,skipped,0,,object does not exist
+3306bf9defa2,2026-12-14 14:48:46.195538,local DuckDB,qkpi_gold.kpi_scrap_rate,gold,"unique(month, plant, product_family)",uniqueness,skipped,0,,object does not exist
+3306bf9defa2,2026-12-14 14:48:46.195538,local DuckDB,qkpi_gold.v_customer_complaints,gold,"not_null(complaint_id, product_family, complaint_date, description)",null,pass,0,,
+3306bf9defa2,2026-12-14 14:48:46.195538,local DuckDB,qkpi_gold.v_customer_complaints,gold,row_count_matches(customer_complaints),row_count,pass,0,,
+3306bf9defa2,2026-12-14 14:48:46.195538,local DuckDB,qkpi_gold.v_customer_complaints,gold,unique(complaint_id),uniqueness,pass,0,,
+3306bf9defa2,2026-12-14 14:48:46.195538,local DuckDB,qkpi_gold.v_inspections,gold,"not_null(inspection_id, order_id, result)",null,pass,0,,
+3306bf9defa2,2026-12-14 14:48:46.195538,local DuckDB,qkpi_gold.v_inspections,gold,references(order_id -> v_production_orders.order_id),referential,pass,0,,
+3306bf9defa2,2026-12-14 14:48:46.195538,local DuckDB,qkpi_gold.v_inspections,gold,"result in (pass, rework, fail)",business_rule,pass,0,,
+3306bf9defa2,2026-12-14 14:48:46.195538,local DuckDB,qkpi_gold.v_inspections,gold,row_count_matches(inspections),row_count,pass,0,,
+3306bf9defa2,2026-12-14 14:48:46.195538,local DuckDB,qkpi_gold.v_inspections,gold,unique(inspection_id),uniqueness,pass,0,,
+3306bf9defa2,2026-12-14 14:48:46.195538,local DuckDB,qkpi_gold.v_production_orders,gold,end_ts >= start_ts,business_rule,pass,0,,
+3306bf9defa2,2026-12-14 14:48:46.195538,local DuckDB,qkpi_gold.v_production_orders,gold,"not_null(order_id, plant, line, product_family)",null,pass,0,,
+3306bf9defa2,2026-12-14 14:48:46.195538,local DuckDB,qkpi_gold.v_production_orders,gold,quantity_produced > 0,business_rule,pass,0,,
+3306bf9defa2,2026-12-14 14:48:46.195538,local DuckDB,qkpi_gold.v_production_orders,gold,row_count_matches(production_orders),row_count,pass,0,,
+3306bf9defa2,2026-12-14 14:48:46.195538,local DuckDB,qkpi_gold.v_production_orders,gold,unique(order_id),uniqueness,pass,0,,
+3306bf9defa2,2026-12-14 14:48:46.195538,local DuckDB,qkpi_gold.v_scrap,gold,"not_null(scrap_id, order_id, scrapped_quantity)",null,pass,0,,
+3306bf9defa2,2026-12-14 14:48:46.195538,local DuckDB,qkpi_gold.v_scrap,gold,references(order_id -> v_production_orders.order_id),referential,pass,0,,
+3306bf9defa2,2026-12-14 14:48:46.195538,local DuckDB,qkpi_gold.v_scrap,gold,row_count_matches(scrap),row_count,pass,0,,
+3306bf9defa2,2026-12-14 14:48:46.195538,local DuckDB,qkpi_gold.v_scrap,gold,scrap_not_above_produced,reconciliation,pass,0,,
+3306bf9defa2,2026-12-14 14:48:46.195538,local DuckDB,qkpi_gold.v_scrap,gold,scrapped_quantity > 0,business_rule,pass,0,,
+3306bf9defa2,2026-12-14 14:48:46.195538,local DuckDB,qkpi_gold.v_scrap,gold,unique(scrap_id),uniqueness,pass,0,,

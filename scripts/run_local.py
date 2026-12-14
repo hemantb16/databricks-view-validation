@@ -9,9 +9,13 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT))
 
 from qkpi.engine import DuckEngine  # noqa: E402
 from qkpi.bronze import load_bronze  # noqa: E402
+from qkpi.validate import run_checks, save_results  # noqa: E402
+from qkpi.export import export_results  # noqa: E402
+from tests.checks import suite  # noqa: E402
 
 
 def run_sql_dir(engine, folder):
@@ -28,6 +32,9 @@ def main():
     run_sql_dir(engine, "sql/silver")
     run_sql_dir(engine, "sql/gold")
     run_sql_dir(engine, "sql/kpi")
+    save_results(engine, run_checks(engine, suite()))
+    results, summary = export_results(engine, ROOT / "results")
+    print(results.groupby(["layer", "status"]).size().to_string())
     return engine
 
 

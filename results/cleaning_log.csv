@@ -1,0 +1,12 @@
+source_table,reject_reason,rows_quarantined
+customer_complaints,R02_missing_attribute,5
+inspections,R01_duplicate,8
+inspections,R02_missing_attribute,6
+inspections,R06_orphan_order,38
+production_orders,R01_duplicate,15
+production_orders,R02_missing_attribute,8
+production_orders,R03_non_positive_qty,6
+production_orders,R04_dates_out_of_order,9
+scrap,R03_non_positive_qty,4
+scrap,R06_orphan_order,19
+scrap,R07_scrap_exceeds_order,5

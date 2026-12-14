@@ -1,0 +1,12 @@
+table_name,problem_type,planted,caught_by_tests,test_names,removed_in_silver,silver_rule
+customer_complaints,null_key_attribute,5,5,"not_null(complaint_id, product_family, complaint_date, description)",5,R02_missing_attribute
+inspections,duplicate,8,8,unique(inspection_id),8,R01_duplicate
+inspections,null_key_attribute,6,6,"not_null(inspection_id, order_id, result)",6,R02_missing_attribute
+inspections,orphan_key,12,12,references(order_id -> production_orders.order_id),12,R06_orphan_order
+production_orders,dates_out_of_order,9,9,end_ts >= start_ts,9,R04_dates_out_of_order
+production_orders,duplicate,15,15,unique(order_id),15,R01_duplicate
+production_orders,negative_quantity,6,6,quantity_produced > 0,6,R03_non_positive_qty
+production_orders,null_key_attribute,8,8,"not_null(order_id, plant, line, product_family)",8,R02_missing_attribute
+scrap,negative_quantity,4,4,scrapped_quantity > 0,4,R03_non_positive_qty
+scrap,orphan_key,7,7,references(order_id -> production_orders.order_id),7,R06_orphan_order
+scrap,scrap_exceeds_produced,5,5,scrap_not_above_produced,5,R07_scrap_exceeds_order
