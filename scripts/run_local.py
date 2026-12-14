@@ -16,6 +16,7 @@ from qkpi.bronze import load_bronze  # noqa: E402
 from qkpi.validate import run_checks, save_results  # noqa: E402
 from qkpi.export import export_results  # noqa: E402
 from tests.checks import suite  # noqa: E402
+from qkpi.docs import update_view_docs  # noqa: E402
 
 
 def run_sql_dir(engine, folder):
@@ -35,6 +36,7 @@ def main():
     save_results(engine, run_checks(engine, suite()))
     results, summary = export_results(engine, ROOT / "results")
     print(results.groupby(["layer", "status"]).size().to_string())
+    print("docs updated:", update_view_docs(results, ROOT / "docs" / "views"))
     return engine
 
 
