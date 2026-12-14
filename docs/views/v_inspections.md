@@ -6,7 +6,7 @@
 | **Owner** | Hemant |
 | **Grain** | One row per inspection. Reworked orders have more than one inspection. |
 | **Source tables** | `qkpi_silver.inspections`, `v_production_orders` |
-| **Refresh** | View, evaluated on every query, so it is as fresh as silver. Silver is rebuilt by the job `qkpi_refresh` (monthly, see `jobs/`). |
+| **Refresh** | View, evaluated on every query, so it is as fresh as silver. Silver is rebuilt by the job `qkpi_refresh` (monthly, see `docs/report_and_job.md`). |
 | **SQL** | `sql/gold/01_base_views.sql` |
 
 ## Logic
