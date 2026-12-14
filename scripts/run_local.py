@@ -26,7 +26,8 @@ def main():
     counts, n_planted = load_bronze(engine)
     print("bronze:", counts, "planted:", n_planted)
     run_sql_dir(engine, "sql/silver")
-    print(engine.query_df("SELECT * FROM {catalog}.qkpi_quality.cleaning_log ORDER BY ALL"))
+    run_sql_dir(engine, "sql/gold")
+    run_sql_dir(engine, "sql/kpi")
     return engine
 
 
