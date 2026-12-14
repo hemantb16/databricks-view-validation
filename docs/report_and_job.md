@@ -26,7 +26,8 @@ either way. Export the dashboard as `.lvdash.json` into the Git folder to versio
 **Status:** created in Free Edition on 2026-12-14 as `qkpi_refresh`, scheduled monthly
 (1st of the month, 06:00 Europe/Berlin). The first run, started manually, succeeded:
 all five tasks succeeded, 5 min 47 s in total (`docs/img/screenshots/6_job_run.png` for the run, `7_job_tasks.png` for each task). Task times: silver 2 min 58 s, views 13 s, validate 1 min 32 s, export 32 s, report 27 s. Free Edition
-accepted the schedule.
+accepted the schedule. The schedule is currently **paused**; resume it with ▶ under
+*Schedules & Triggers*.
 
 Free Edition allows Jobs (limit: 5 concurrent job tasks per account). This job runs
 its tasks one after another, so only one task runs at a time.

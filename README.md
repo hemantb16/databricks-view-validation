@@ -238,7 +238,7 @@ Example errors (up to 5 per classifier):
 <!-- gen:report:end -->
 
 The refresh runs as the Databricks job `qkpi_refresh` (silver → views → validate →
-export → report), scheduled for 06:00 on the 1st of every month. The validate task
+export → report), with a schedule for 06:00 on the 1st of every month (currently paused; resume it under Schedules & Triggers). The validate task
 stops the job if any gold test fails, so a broken view never reaches the report. The
 first run succeeded on Free Edition, every task green (screenshots 6 and 7 below). Setup and the dashboard
 option: `docs/report_and_job.md`.
