@@ -56,4 +56,4 @@ catalog.
 Run the notebooks in order: `01_generate_bronze` → `02_silver` → `03_views` →
 `04_validate` → `05_export_results` (writes the result CSVs and docs back into the
 Git folder so you can commit them) → `06_classify_complaints` → `07_qkpi_report`.
-The job in `jobs/qkpi_refresh_job.json` runs steps 02–05 and 07 in one go.
+The job described in `docs/report_and_job.md` runs steps 02–05 and 07 in one go.

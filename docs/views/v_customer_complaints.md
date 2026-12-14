@@ -32,7 +32,7 @@ Same rows as silver, unique `complaint_id`, no nulls in id, family, date and des
 Generated from `qkpi_quality.test_results` by `notebooks/05_export_results`; do not edit by hand.
 
 <!-- test-status:start -->
-Run `405f20da7e69` at 2026-12-14 14:52:47 UTC on local DuckDB: 3 pass
+Run `7281e6351fcc` at 2026-12-14 14:53:41 UTC on local DuckDB: 3 pass
 
 | Test | Category | Status | Failing rows |
 |---|---|---|---|
